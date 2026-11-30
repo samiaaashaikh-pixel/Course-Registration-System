@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// Course class: stores details of one course
 class Course {
     private int id;
     private String name;
@@ -23,7 +22,7 @@ class Course {
     }
 }
 
-// Student class: keeps the courses a student has selected
+
 class Student {
     private String name;
     private ArrayList<Course> registeredCourses = new ArrayList<>();
