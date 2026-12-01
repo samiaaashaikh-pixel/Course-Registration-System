@@ -57,3 +57,48 @@ class Student {
     }
 }
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Course> courses = new ArrayList<>();
+        courses.add(new Course(1, "Object Oriented Programming (OOPs)", "Dr Gulsher laghari", 3));
+        courses.add(new Course(2, "Digital Logic Design(DLD)", "Dr Abdul Rehman Nangraj", 3));
+        courses.add(new Course(3, "Internet of Things(IoT)", "Dr Asadullah Buledhi", 3));
+        courses.add(new Course(4, "Expository Writing", "Madiha Khemtio", 3));
+        courses.add(new Course(5, "Islamic Studies(IS)", "Dr Hamedullah Buledhi ", 2));
+
+        System.out.print("Enter your name: ");
+        Student student = new Student(sc.nextLine());
+        System.out.println("Welcome, " + student.getName() + "!");
+
+        int choice;
+        do {
+            System.out.println("\n--- Course Registration Menu ---");
+            System.out.println("1. View available courses");
+            System.out.println("2. Register for a course");
+            System.out.println("3. View my registered courses");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            if (choice == 1) {
+                for (Course c : courses) c.display();
+            } else if (choice == 2) {
+                System.out.print("Enter course number: ");
+                int id = sc.nextInt();
+                if (id >= 1 && id <= courses.size()) {
+                    student.registerCourse(courses.get(id - 1));
+                } else {
+                    System.out.println("Invalid course number.");
+                }
+            } else if (choice == 3) {
+                student.showRegisteredCourses();
+            } else if (choice != 4) {
+                System.out.println("Invalid choice.");
+            }
+        } while (choice != 4);
+
+        System.out.println("Thank you for using the system. Goodbye!");
+        sc.close();
+    }
+}
